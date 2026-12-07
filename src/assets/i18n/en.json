@@ -337,6 +337,8 @@
     "NEXT_PAGE": "Next",
     "PAGE_INFO": "Page {{current}} of {{total}}",
     "POSTS": {
+      "APRENDIZADOS_DEV_TALKS_2026_TITLE": "Lessons learned at Dev Talks 2026",
+      "APRENDIZADOS_DEV_TALKS_2026_SUMMARY": "My first Dev Talks experience brought reflections on security, AI, databases, quality assurance, leadership, and platform engineering.",
       "STARTUP_WEEKEND_TITLE": "How Startup Weekend changed my professional vision",
       "STARTUP_WEEKEND_SUMMARY": "Discover how Startup Weekend reshaped my professional perspective on entrepreneurship, results, and learnings.",
       "PHP_VELHO_OESTE_TITLE": "My experience with PHP Velho Oeste 2026",
