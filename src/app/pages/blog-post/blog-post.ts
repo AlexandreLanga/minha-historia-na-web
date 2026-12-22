@@ -7,6 +7,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { BlogService, Post } from '../../services/blog.service';
 import { Subject } from 'rxjs';
 import { takeUntil, switchMap } from 'rxjs/operators';
+import { PROFESSIONAL_EMAIL } from '../../profile';
 
 @Component({
   selector: 'app-blog-post',
@@ -22,7 +23,7 @@ export class BlogPost implements OnInit, OnDestroy {
   isLoading = false;
   showEmailOptions = false;
 
-  private readonly feedbackEmail = 'alexandrelangadeveloper@gmail.com';
+  private readonly feedbackEmail = PROFESSIONAL_EMAIL;
   private destroy$ = new Subject<void>();
 
   constructor(
