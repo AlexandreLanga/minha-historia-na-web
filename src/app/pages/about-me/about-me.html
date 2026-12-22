@@ -18,13 +18,13 @@
 
   <div class="content">
     <section class="grid">
-       <figure class="card" *ngFor="let c of cards" (click)="showDescription(c.desc)">
-        <div class="photo">
-          <img [src]="c.img | translate" [alt]="c.nome | translate" />
-        </div>
-        <figcaption>
-          <div class="caption">{{ c.nome | translate }}</div>
-        </figcaption>
+       <figure class="card" *ngFor="let c of cards">
+        <button class="card-button" type="button" (click)="showDescription(c.desc)">
+          <div class="photo">
+            <img [src]="c.img | translate" [alt]="c.nome | translate" />
+          </div>
+          <span class="caption">{{ c.nome | translate }}</span>
+        </button>
       </figure>
     </section> 
 

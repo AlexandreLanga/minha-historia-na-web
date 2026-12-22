@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { BlogService, Post } from '../../services/blog.service';
@@ -23,10 +23,7 @@ describe('Blog', () => {
     await TestBed.configureTestingModule({
       imports: [Blog, TranslateModule.forRoot()],
       providers: [
-        {
-          provide: Router,
-          useValue: { navigate: jasmine.createSpy('navigate') },
-        },
+        provideRouter([]),
         {
           provide: BlogService,
           useValue: {
@@ -44,6 +41,11 @@ describe('Blog', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should expose each post as a link to its article', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.post-item');
+    expect(link.getAttribute('href')).toBe('/blog/post-1');
   });
 
   it('should paginate posts in groups of 5 by default', () => {

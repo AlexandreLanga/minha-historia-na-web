@@ -1,341 +1,40 @@
-.talk-to-milu-container {
-  min-height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.milu-panel {
-  width: min(980px, 100%);
-  background: #eeeeee;
-  color: #333;
-  border-radius: 8px;
-  padding: 2rem;
-  display: grid;
-  grid-template-columns: minmax(220px, 320px) 1fr;
-  gap: 2rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.milu-image-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-  border-radius: 8px;
-  min-height: 320px;
-  overflow: hidden;
-}
-
-.milu-image {
-  width: 100%;
-  height: 100%;
-  max-height: 360px;
-  object-fit: cover;
-}
-
-.milu-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.milu-content h1 {
-  margin: 0;
-  color: #f8fafc;
-  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
-  text-align: center;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  padding: 0.8rem 1rem;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(56, 189, 248, 0.9));
-  box-shadow: 0 14px 28px rgba(124, 58, 237, 0.24);
-}
-
-.milu-content p {
-  color: #393e46;
-  line-height: 1.6;
-}
-
-.milu-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.milu-form label {
-  color: #222831;
-  font-weight: 700;
-}
-
-.milu-form textarea {
-  width: 100%;
-  resize: vertical;
-  min-height: 140px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 1rem;
-  color: #222831;
-  font: inherit;
-}
-
-.milu-form textarea:focus {
-  outline: none;
-  border-color: #00adb5;
-  box-shadow: 0 0 0 3px rgba(0, 173, 181, 0.18);
-}
-
-.char-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.35rem;
-}
-
-.char-counter {
-  font-size: 0.85rem;
-  color: #516a7a;
-  background: rgba(0,0,0,0.03);
-  padding: 0.25rem 0.5rem;
-  border-radius: 8px;
-}
-
-.char-counter.near-limit {
-  color: #b45309;
-  background: rgba(244, 211, 117, 0.12);
-}
-
-.milu-form button {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 0;
-  border-radius: 8px;
-  background: #2885e2;
-  color: #ffffff;
-  padding: 0.8rem 1.25rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.3s ease, opacity 0.3s ease, transform 0.2s ease;
-}
-
-.milu-form button:hover:not(:disabled) {
-  background: #176bbd;
-  transform: translateY(-1px);
-}
-
-.info-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.9rem 1.2rem;
-  border: 1px solid rgba(34, 40, 49, 0.12);
-  border-radius: 999px;
-  background: #ffffff;
-  color: #222831;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(34, 40, 49, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-
-.info-button:hover {
-  background: #f0f7ff;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(34, 40, 49, 0.12);
-}
-
-.milu-header-group {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: rgba(12, 20, 35, 0.55);
-  z-index: 50;
-}
-
-.milu-modal {
-  width: min(720px, 100%);
-  max-height: min(90vh, 760px);
-  overflow: auto;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  border-radius: 24px;
-  padding: 2rem;
-  box-shadow: 0 24px 80px rgba(16, 40, 80, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-}
-
-.modal-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.modal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0f4c81;
-  background: rgba(11, 110, 183, 0.1);
-}
-
-.milu-modal h2 {
-  margin: 0.2rem 0 0.5rem;
-  font-size: clamp(1.6rem, 2vw, 2rem);
-  line-height: 1.1;
-  color: #102a43;
-}
-
-.modal-close {
-  border: 0;
-  background: transparent;
-  color: #102a43;
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-}
-
-.modal-description {
-  margin: 1rem 0 1.5rem;
-  color: #334e68;
-  line-height: 1.8;
-}
-
-.modal-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-}
-
-.milu-modal article {
-  padding: 1.35rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(16, 42, 73, 0.08);
-}
-
-.milu-modal article p {
-  color: #243447;
-}
-
-.milu-modal h3 {
-  font-size: 1.05rem;
-  margin-bottom: 0.85rem;
-  color: #102a43;
-}
-
-.milu-modal ul {
-  margin: 0;
-  padding-left: 1.25rem;
-  color: #334e68;
-  line-height: 1.75;
-}
-
-.milu-modal li {
-  margin-bottom: 0.75rem;
-}
-
-.modal-action {
-  width: 100%;
-  margin-top: 1.75rem;
-  padding: 1rem 1.2rem;
-  border: 0;
-  border-radius: 999px;
-  background: #1b6ca8;
-  color: #ffffff;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.modal-action:hover {
-  background: #144f7a;
-  transform: translateY(-1px);
-}
-
-@media (max-width: 920px) {
-  .milu-header-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .modal-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .milu-modal {
-    padding: 1.5rem;
-  }
-
-  .modal-badge {
-    width: fit-content;
-  }
-}
-
-.milu-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
-}
-
-.socket-status {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  color: #6b7280;
-}
-
-.socket-status.connected {
-  color: #0f766e;
-}
-
-.socket-status.error {
-  color: #b91c1c;
-}
-
-.milu-message {
-  border-radius: 8px;
-  padding: 1rem;
-  border-left: 5px solid;
-}
-
-.milu-message.loading {
-  background: #f8fafc;
-  border-color: #94a3b8;
-}
-
-.milu-message.success {
-  background: #e6fffb;
-  border-color: #00adb5;
-}
-
-.milu-message.error {
-  background: #fff1f2;
-  border-color: #e11d48;
-}
-
-@media (max-width: 800px) {
-  .milu-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .milu-image-wrapper {
-    min-height: 260px;
-  }
-}
+.talk-to-milu-container { max-width: 1050px; margin: 0 auto; }
+.milu-panel { display: grid; grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.milu-image-wrapper { overflow: hidden; padding: .65rem; border: 1px solid #cfddcf; border-radius: 20px; background: var(--accent-soft); }
+.milu-image { width: 100%; aspect-ratio: 4 / 5; border-radius: 13px; object-fit: cover; }
+.milu-content h1 { margin: 0 0 1rem; font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+.milu-content p { color: var(--muted); line-height: 1.7; }
+.milu-header-group { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.milu-header-group p { max-width: 55ch; margin: 0; }
+.info-button { padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--accent-dark); font-size: .8rem; font-weight: 700; cursor: pointer; }
+.info-button:hover { border-color: var(--accent); }
+.milu-form { display: flex; flex-direction: column; gap: .75rem; }
+.milu-form label { font-size: .85rem; font-weight: 700; }
+.milu-form textarea { width: 100%; min-height: 160px; padding: 1rem; resize: vertical; border: 1px solid #bdc9bd; border-radius: 12px; background: var(--surface); color: var(--ink); line-height: 1.6; box-shadow: 0 10px 24px #233f2d0b; }
+.char-row { display: flex; justify-content: flex-end; }
+.char-counter { color: var(--muted); font-size: .75rem; }
+.char-counter.near-limit { color: #84571d; }
+.milu-form button, .modal-action { align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.1rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: white; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.milu-form button:hover:not(:disabled), .modal-action:hover { background: var(--accent-dark); }
+.milu-form button:disabled { opacity: .55; cursor: not-allowed; }
+.socket-status { color: var(--muted); font-size: .78rem; }
+.socket-status.connected { color: var(--accent-dark); }
+.socket-status.error { color: #a33b32; }
+.milu-message { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-soft); }
+.milu-message p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.milu-message.loading { border-color: #9aa79d; }
+.milu-message.error { border-color: #a33b32; background: #f8ece8; }
+.modal-overlay { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 1rem; background: #1d2921a6; }
+.milu-modal { width: min(720px, 100%); max-height: 90vh; overflow: auto; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 18px; background: var(--surface); box-shadow: 0 20px 70px #18271d40; }
+.modal-top { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.modal-badge { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.milu-modal h2, .milu-modal h3 { font-family: var(--serif); font-weight: 400; }
+.milu-modal h2 { margin: .5rem 0; font-size: 2rem; }
+.modal-close { padding: 0 .2rem; border: 0; background: transparent; color: var(--ink); font-size: 2rem; line-height: 1; cursor: pointer; }
+.modal-description, .milu-modal article p, .milu-modal li { color: var(--muted); line-height: 1.7; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+.modal-grid article { padding-top: 1rem; border-top: 1px solid var(--line); }
+.modal-grid h3 { margin: 0 0 .8rem; font-size: 1.3rem; }
+.modal-grid ul { padding-left: 1.2rem; }
+.modal-grid li { margin-bottom: .4rem; }
+@media (max-width: 700px) { .milu-panel, .modal-grid { grid-template-columns: 1fr; } .milu-image { max-height: 400px; aspect-ratio: 4 / 3; } }

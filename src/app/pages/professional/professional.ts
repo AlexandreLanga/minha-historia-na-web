@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { RESUME_FILES } from '../../profile';
 
 export interface Experience {
   company: string;    
@@ -23,7 +24,7 @@ export interface Education {
   logoUrl?: string;
 }
 
-const EXPERIENCES: Experience[] = [
+export const EXPERIENCES: Experience[] = [
   {
     company: 'PROFESSIONAL.PROFESSIONAL_EXPERIENCE.0.COMPANY',
     position: 'PROFESSIONAL.PROFESSIONAL_EXPERIENCE.0.POSITION',
@@ -61,7 +62,7 @@ const EXPERIENCES: Experience[] = [
   },
 ];
 
-const EDUCATIONS: Education[] = [
+export const EDUCATIONS: Education[] = [
   {
     course: 'PROFESSIONAL.EDUCATION.0.COURSE',
     institution: 'PROFESSIONAL.EDUCATION.0.INSTITUTION',
@@ -97,16 +98,7 @@ export class Professional {
   experiences = EXPERIENCES;
   educations = EDUCATIONS;
   languageSelected: 'pt' | 'en' = 'pt';
-  resumeFiles = {
-    pt: {
-      path: 'assets/documents/Alexandre_Langa_CV_PT_BR.pdf',
-      name: 'Alexandre_Langa_CV_PT_BR.pdf'
-    },
-    en: {
-      path: 'assets/documents/Alexandre_Langa_CV_EN_US.pdf',
-      name: 'Alexandre_Langa_CV_EN_US.pdf'
-    }
-  };
+  resumeFiles = RESUME_FILES;
   constructor(private translate: TranslateService) {}
 
   getEducationStatus(status: EducationStatus) {

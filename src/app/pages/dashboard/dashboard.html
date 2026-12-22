@@ -1,133 +1,134 @@
-<div class="dashboard-container">
-  <div class="group">
+<div class="dashboard">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="intro">
-      <h1 class="headline">
-        {{ "DASHBOARD.INTRODUCTION" | translate }}
-      </h1>
-      <p>
-        {{ "DASHBOARD.TEXT_ONE" | translate }}
-      </p>
-      <p>
-        {{ "DASHBOARD.TEXT_TWO" | translate }}
-      </p>
-      <p>
-        {{ "DASHBOARD.TEXT_THREE" | translate }}
-      </p>
-      <p>
-        {{ "DASHBOARD.TEXT_FOUR" | translate }}
-      </p>
-      <p>
-        {{ "DASHBOARD.TEXT_FIVE" | translate }}
-      </p>
-    </div>
-
-    <div class="weather-card">
-      <div class="weather-loading" *ngIf="isWeatherLoading" role="status" aria-live="polite">
-        <span class="loading-spinner" aria-hidden="true"></span>
-        <span>{{ "DASHBOARD.WEATHER_LOADING" | translate }}</span>
+      <p class="eyebrow">{{ 'DASHBOARD.EYEBROW' | translate }}</p>
+      <h1 id="hero-title">{{ 'DASHBOARD.INTRODUCTION' | translate }}</h1>
+      <p>{{ 'DASHBOARD.HERO_ONE' | translate }}</p>
+      <p>{{ 'DASHBOARD.HERO_TWO' | translate }}</p>
+      <p>{{ 'DASHBOARD.HERO_THREE' | translate }}</p>
+      <div class="intro-actions">
+        <a routerLink="/projects" class="intro-action primary-action">
+          {{ 'DASHBOARD.VIEW_PROJECTS' | translate }} <span aria-hidden="true">↗</span>
+        </a>
+        <a [href]="resume.path" [download]="resume.name" class="intro-action">
+          {{ 'DASHBOARD.RESUME' | translate }} <span aria-hidden="true">↓</span>
+        </a>
       </div>
-      <p class="weather-error" *ngIf="weatherError">
-        {{ "DASHBOARD.WEATHER_ERROR" | translate }}
-      </p>
-      <ng-container *ngIf="wheather as weather">
-        <h2>{{ weather.city }}, {{ weather.country }}</h2>
-        <div class="weather-info">
-          <p><strong> {{ "DASHBOARD.TEMPERATURE" | translate }} </strong> {{ weather.temperature }}°C</p>
-          <p><strong> {{ "DASHBOARD.LOCALTIME" | translate }} </strong> {{ weather.localTime }}</p>
-          <p>
-            <strong> {{ "DASHBOARD.TIMEZONE" | translate }} :</strong>
-            {{ weather.timezone / 3600 >= 0 ? "+" : "" }}
-            {{ weather.timezone / 3600 }}
-          </p>
-        </div>
-      </ng-container>
     </div>
 
-    <div class="extra-informations">
-      <a
-        href="https://www.linkedin.com/in/alexandre-langa-9b9092249/"
-        target="_blank"
-        class="social-links"
-      >
-        <img
-          src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012829/linkedin_fufov8.webp"
-          alt="Alexandre's LinkedIn"
-          class="social-icon"
-        />
-        <span> {{ "DASHBOARD.LINKEDIN" | translate }} </span>
-      </a>
-
-      <!-- Not using Instagram anymore -->
-      <!-- <a
-        href="https://www.instagram.com/alexandre.langa/"
-        target="_blank"
-        class="social-links"
-      >
-        <img
-          src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012828/instagram_wf6n0d.webp"
-          alt="Alexandre's Instagram"
-          class="social-icon"
-        />
-        <span> {{ "DASHBOARD.INSTAGRAM" | translate }} </span>
-      </a> --> 
-
-      <a
-        href="https://github.com/AlexandreLanga"
-        target="_blank"
-        class="social-links"
-      >
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012828/github_jmuvkm.webp" alt="Alexandre's GitHub" class="social-icon" />
-        <span> {{ "DASHBOARD.GITHUB" | translate }} </span>
-      </a>
-    </div>
-
-    <div class="technologies-profile-resume">
-      <h1 class="headline">Alexandre Langa Goldoni</h1>
-
+    <div class="profile">
       <div class="profile-image-container">
-        <img
-          src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012993/foto_alexandre_qv7jyo.webp"
-          alt="Alexandre's Picture"
-          class="profile-image"
-        />
+        <img src="alexandre-langa.jpeg" [alt]="'DASHBOARD.PHOTO_ALT' | translate"
+          class="profile-image" width="768" height="1153" fetchpriority="high" />
       </div>
-
-      <br />
-      <p class="info-highlight">
-        {{ "DASHBOARD.ACTUAL_AGE" | translate }} {{ actualAge }} {{ "DASHBOARD.YEARS" | translate }}
-      </p>
-
-      <br />
-      <p class="section-label">
-        {{ "DASHBOARD.TECHNOLOGIES" | translate }}
-      </p>
-
-      <div class="tech-icons">
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012826/c-sharp_ejfckg.webp" alt="C#" title="CSharp" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012829/java_z7erkt.webp" alt="Java" title="Java" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012824/python_r8apzt.webp" alt="Python" title="Python" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012824/typescript_emr6eh.webp" alt="TypeScript" title="TypeScript" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012825/angular_pywpla.webp" alt="Angular" title="Angular" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012828/html_uymuz4.webp" alt="Html" title="HTML" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012826/css_qxsrtl.webp" alt="Css" title="CSS" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012824/sqlserver_wkosod.webp" alt="SQLServer" title="SQLServer" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1791343739/SQLite_yfu4uj.png" alt="SQLite" title="SQLite" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012824/postgresql_uhszpa.webp" alt="PostgreSQL" title="PostgreSQL" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012823/oraclesql_jttdqm.webp" alt="OracleSQL" title="OracleSQL" class="tech-icon" />
-      </div>
-
-      <br />
-      <p class="section-label">
-        {{ "DASHBOARD.TOOLS" | translate }}
-      </p>
-
-      <div class="tech-icons">
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1791318048/Git_vjatst.png" alt="Git" title="Git" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1791318048/Docker_jhoixv.png" alt="Docker" title="Docker" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1791318048/SonarQube_dmdsvm.png" alt="SonarQube" title="SonarQube" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012827/dotnet_dgquol.webp" alt="DotNet Framework" title="DotNet Framework" class="tech-icon" />
-        <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1791318743/Spring_qa5fzq.png" alt="Spring Framework" title="Spring Framework" class="tech-icon" />
+      <h2>{{ 'DASHBOARD.PROFILE_TITLE' | translate }}</h2>
+      <p class="location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ 'DASHBOARD.LOCATION' | translate }}</p>
+      <div class="contact-links" [attr.aria-label]="'DASHBOARD.CONTACT' | translate">
+        <a href="https://github.com/AlexandreLanga" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/alexandre-langa-9b9092249/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a [href]="'mailto:' + email"><i class="fa-regular fa-envelope" aria-hidden="true"></i> {{ 'DASHBOARD.EMAIL' | translate }}</a>
+        <a [href]="resume.path" [download]="resume.name"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> {{ 'DASHBOARD.RESUME' | translate }}</a>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section" aria-labelledby="areas-title">
+    <h2 id="areas-title">{{ 'DASHBOARD.AREAS_TITLE' | translate }}</h2>
+    <div class="areas-grid">
+      <article><h3>{{ 'DASHBOARD.AREA_SOFTWARE' | translate }}</h3><p>{{ 'DASHBOARD.AREA_SOFTWARE_TEXT' | translate }}</p></article>
+      <article><h3>{{ 'DASHBOARD.AREA_BUSINESS' | translate }}</h3><p>{{ 'DASHBOARD.AREA_BUSINESS_TEXT' | translate }}</p></article>
+      <article><h3>{{ 'DASHBOARD.AREA_INNOVATION' | translate }}</h3><p>{{ 'DASHBOARD.AREA_INNOVATION_TEXT' | translate }}</p></article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects-title">
+    <div class="section-header">
+      <h2 id="projects-title">{{ 'DASHBOARD.PROJECTS_TITLE' | translate }}</h2>
+      <a routerLink="/projects" class="text-link">{{ 'DASHBOARD.ALL_PROJECTS' | translate }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="projects-grid">
+      <article class="project" *ngFor="let project of projects">
+        <p class="project-status">{{ ('PROJECTS_PAGE.STATUS.' + project.status) | translate }}</p>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.description | translate }}</p>
+        <p><strong>{{ 'DASHBOARD.PROBLEM' | translate }}</strong> {{ ('DASHBOARD.PROJECT_PROBLEMS.' + project.id) | translate }}</p>
+        <ul class="tags" [attr.aria-label]="'PROJECTS_PAGE.TECHNOLOGIES' | translate">
+          <li *ngFor="let technology of project.technologies">{{ technology }}</li>
+        </ul>
+        <div class="item-links">
+          <a [routerLink]="['/projects']" [queryParams]="{ project: project.id }">{{ 'PROJECTS_PAGE.VIEW_MORE' | translate }} <span aria-hidden="true">↗</span><span class="sr-only"> — {{ project.name }}</span></a>
+          <a *ngIf="project.repoLink" [href]="project.repoLink" target="_blank" rel="noopener noreferrer">{{ 'PROJECTS_PAGE.REPOSITORY' | translate }} <span aria-hidden="true">↗</span><span class="sr-only"> — {{ project.name }}</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="journey-title">
+    <div class="section-header">
+      <h2 id="journey-title">{{ 'DASHBOARD.JOURNEY_TITLE' | translate }}</h2>
+      <a routerLink="/profissional" class="text-link">{{ 'DASHBOARD.FULL_CAREER' | translate }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="journey-grid">
+      <div>
+        <h3>{{ 'PROFESSIONAL.SECTION_EXPERIENCE' | translate }}</h3>
+        <div class="journey-item" *ngFor="let experience of experiences">
+          <span>{{ experience.period | translate }}</span>
+          <p><strong>{{ experience.position | translate }}</strong><br />{{ experience.company | translate }}</p>
+        </div>
+      </div>
+      <div>
+        <h3>{{ 'PROFESSIONAL.EDUCATION_TITLE' | translate }}</h3>
+        <div class="journey-item" *ngFor="let education of educations">
+          <span>{{ education.period | translate }}</span>
+          <p><strong>{{ education.course | translate }}</strong><br />{{ education.institution | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <h2 id="skills-title">{{ 'DASHBOARD.SKILLS_TITLE' | translate }}</h2>
+    <div class="skills-grid">
+      <div *ngFor="let group of skills">
+        <h3>{{ group.title | translate }}</h3>
+        <ul class="skills-list">
+          <li *ngFor="let skill of group.items">
+            <img [src]="'https://res.cloudinary.com/diizw3dqm/image/upload/' + skill.version + '/' + skill.icon"
+              alt="" width="24" height="24" loading="lazy" />
+            <span>{{ skill.name }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="blog-title">
+    <div class="section-header">
+      <h2 id="blog-title">{{ 'DASHBOARD.BLOG_TITLE' | translate }}</h2>
+      <a routerLink="/blog" class="text-link">{{ 'DASHBOARD.ALL_POSTS' | translate }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <p *ngIf="postsLoading" role="status">{{ 'DASHBOARD.POSTS_LOADING' | translate }}</p>
+    <p *ngIf="!postsLoading && !posts.length">{{ 'DASHBOARD.POSTS_UNAVAILABLE' | translate }}</p>
+    <div class="posts-grid" *ngIf="posts.length">
+      <article *ngFor="let post of posts">
+        <time [attr.datetime]="post.date.toISOString()">{{ post.date | date:dateFormat }}</time>
+        <h3><a [routerLink]="['/blog', post.slug]">{{ post.title | translate }}</a></h3>
+        <p>{{ post.summary | translate }}</p>
+      </article>
+    </div>
+  </section>
+
+  <aside class="weather-card" aria-labelledby="weather-title">
+    <h2 id="weather-title">{{ 'DASHBOARD.WEATHER_TITLE' | translate }}</h2>
+    <div class="weather-loading" *ngIf="isWeatherLoading" role="status" aria-live="polite">
+      <span>{{ 'DASHBOARD.WEATHER_LOADING' | translate }}</span>
+    </div>
+    <p *ngIf="weatherError" role="status">{{ 'DASHBOARD.WEATHER_ERROR' | translate }}</p>
+    <div class="weather-info" *ngIf="wheather as weather">
+      <strong>{{ weather.city }}, {{ weather.country }}</strong>
+      <span>{{ 'DASHBOARD.TEMPERATURE' | translate }} {{ weather.temperature }}°C</span>
+      <span>{{ 'DASHBOARD.LOCALTIME' | translate }} {{ weather.localTime }}</span>
+      <span>{{ 'DASHBOARD.TIMEZONE' | translate }}: {{ weather.timezone / 3600 >= 0 ? '+' : '' }}{{ weather.timezone / 3600 }}</span>
+    </div>
+  </aside>
 </div>

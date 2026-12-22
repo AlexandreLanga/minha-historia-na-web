@@ -1,4 +1,5 @@
 <nav class="sidebar">
+  <a class="brand" routerLink="/dashboard">Alexandre Langa<span>.</span></a>
   <div class="language-switcher">
     <button (click)="switchLang('pt')" class="lang-btn" [class.selected]="currentLang === 'pt'" [attr.aria-pressed]="currentLang === 'pt'" [attr.aria-label]="('SIDEBAR.PORTUGUESE' | translate)">
       <img src="https://res.cloudinary.com/diizw3dqm/image/upload/v1780012826/brazil_sdgjds.webp" alt="Brazil" class="tech-icon" />
