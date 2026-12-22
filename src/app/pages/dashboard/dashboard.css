@@ -1,10 +1,9 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
-.eyebrow, .project-status, time { color: var(--accent-dark); font-size: .75rem; font-weight: 700; }
-.eyebrow { margin: 0 0 1.2rem; letter-spacing: .12em; }
+.project-status, time { color: var(--accent-dark); font-size: .75rem; font-weight: 700; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; }
 h1 { max-width: 16ch; margin: 0 0 1.5rem; font-size: clamp(2.6rem, 4.5vw, 4.5rem); line-height: 1.08; }
 p { color: var(--muted); line-height: 1.7; }
-.intro p:not(.eyebrow) { margin: 0 0 .85rem; }
+.intro p { margin: 0 0 .85rem; }
 .intro-actions, .contact-links, .item-links { display: flex; flex-wrap: wrap; gap: .75rem; }
 .intro-actions { margin-top: 1.5rem; }
 .intro-action { display: inline-flex; min-height: 48px; align-items: center; gap: 1.4rem; padding: .75rem 1rem; border: 1px solid #b9c9bc; border-radius: 8px; color: var(--accent-dark); font-size: .85rem; font-weight: 700; text-decoration: none; }
