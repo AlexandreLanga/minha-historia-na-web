@@ -1,19 +1,22 @@
 {
+  "SEO": {
+    "TITLE": "Alexandre Langa | Tecnologia, negócios e inovação",
+    "DESCRIPTION": "Conheça a trajetória, os projetos e as reflexões de Alexandre Langa sobre tecnologia, negócios e inovação."
+  },
   "SIDEBAR": {
     "PORTUGUESE": "Português",
     "ENGLISH": "Inglês",
-    "DASHBOARD": "Dashboard",
+    "DASHBOARD": "Início",
     "MY_HISTORY": "Minha história",
-    "PROFESSIONAL": "Profissional",
+    "PROFESSIONAL": "Carreira",
     "PROJECTS": "Projetos",
     "ABOUT_ME": "Sobre mim",
     "BLOG": "Blog",
-    "TALK_TO_MILU": "Fale com a Milu"
+    "TALK_TO_MILU": "Milu — Assistente IA"
   },
   "PROJECTS_PAGE": {
     "TITLE": "Meus Projetos",
     "SUBTITLE": "Uma coleção de ideias transformadas em realidade.",
-    "SECTION_LABEL": "Portfólio",
     "LIST_TITLE": "Todos os projetos",
     "EMPTY": "Nenhum projeto disponível no momento.",
     "FAVORITE": "Projeto favorito",
@@ -55,7 +58,45 @@
     }
   },
   "DASHBOARD": {
-    "INTRODUCTION": "\"Acredito no poder da tecnologia de unir as pessoas\"",
+    "INTRODUCTION": "\"Acredito no poder da tecnologia de unir as pessoas.\"",
+    "EYEBROW": "Tecnologia · Negócios · Inovação",
+    "HERO_ONE": "Sou Alexandre Langa, desenvolvedor de software e entusiasta da inovação, da administração e do empreendedorismo.",
+    "HERO_TWO": "Acredito que a tecnologia, quando aliada à estratégia e à compreensão das pessoas, é capaz de transformar ideias em soluções para problemas reais.",
+    "HERO_THREE": "Este espaço reúne minha trajetória, projetos, experiências profissionais e reflexões sobre tecnologia, negócios e desenvolvimento humano.",
+    "PROFILE_TITLE": "Desenvolvedor de Software | Tecnologia e Negócios",
+    "LOCATION": "Chapecó, Santa Catarina — Brasil",
+    "PHOTO_ALT": "Alexandre Langa em um evento de inovação",
+    "CONTACT": "Contato profissional",
+    "EMAIL": "E-mail",
+    "RESUME": "Currículo",
+    "VIEW_PROJECTS": "Conheça meus projetos",
+    "AREAS_TITLE": "Áreas de atuação",
+    "AREA_SOFTWARE": "Desenvolvimento de Software",
+    "AREA_SOFTWARE_TEXT": "Desenvolvimento de aplicações com foco em qualidade, arquitetura, segurança, manutenibilidade e boas práticas de engenharia de software.",
+    "AREA_BUSINESS": "Tecnologia e Negócios",
+    "AREA_BUSINESS_TEXT": "Integração entre soluções tecnológicas, processos organizacionais, estratégia e gestão.",
+    "AREA_INNOVATION": "Inovação e Empreendedorismo",
+    "AREA_INNOVATION_TEXT": "Exploração de oportunidades, validação de ideias e desenvolvimento de soluções orientadas a problemas reais.",
+    "PROJECTS_TITLE": "Projetos em destaque",
+    "ALL_PROJECTS": "Ver todos os projetos",
+    "PROBLEM": "Problema:",
+    "PROJECT_PROBLEMS": {
+      "1": "Organizar livros locais e acompanhar a leitura em diferentes formatos.",
+      "2": "Reunir consultas de endereços e clima em uma API documentada.",
+      "3": "Organizar práticas de engenharia reutilizáveis para apoiar o desenvolvimento de software."
+    },
+    "JOURNEY_TITLE": "Experiências e trajetória",
+    "FULL_CAREER": "Ver carreira completa",
+    "SKILLS_TITLE": "Competências técnicas",
+    "SKILLS_BACKEND": "Backend",
+    "SKILLS_FRONTEND": "Frontend",
+    "SKILLS_DATABASE": "Banco de dados",
+    "SKILLS_TOOLS": "Ferramentas e infraestrutura",
+    "BLOG_TITLE": "Blog e publicações",
+    "ALL_POSTS": "Ver todas as publicações",
+    "POSTS_LOADING": "Carregando publicações...",
+    "POSTS_UNAVAILABLE": "Não há publicações disponíveis ou não foi possível carregá-las no momento.",
+    "WEATHER_TITLE": "Clima em Chapecó",
     "TEXT_ONE": "Desde que comecei na área da computação, sempre fui um jovem inquieto, constantemente refletindo sobre a vida.",
     "TEXT_TWO": "Muitas vezes, falando sozinho... sem ter certeza do que a vida pensa sobre mim, nem de qual é o meu propósito.",
     "TEXT_THREE": "Esta aplicação não é apenas um projeto para demonstrar habilidades técnicas. É também um espaço onde registro pensamentos, valores, visão de mundo e sonhos.",
@@ -69,6 +110,7 @@
     "LINKEDIN": "Visite meu LinkedIn",
     "INSTAGRAM": "Visite meu Instagram",
     "GITHUB": "Visite meu GitHub",
+    "ASPIRATIONS": "Futuro Engenheiro de Software e Administrador",
     "ACTUAL_AGE": "Idade atual:",
     "YEARS": "anos",
     "TECHNOLOGIES": "Tecnologias:",
@@ -187,6 +229,7 @@
     ]
   },
   "MY_HISTORY": {
+    "REFLECTIONS": "Um espaço para refletir",
     "TITLE": "Revivendo o que já foi vivido",
     "SECTIONS": {
       "CHILDHOOD": {

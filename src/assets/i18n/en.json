@@ -1,19 +1,22 @@
 {
+  "SEO": {
+    "TITLE": "Alexandre Langa | Technology, business and innovation",
+    "DESCRIPTION": "Explore Alexandre Langa's journey, projects and reflections on technology, business and innovation."
+  },
   "SIDEBAR": {
     "PORTUGUESE": "Portuguese",
     "ENGLISH": "English",
-    "DASHBOARD": "Dashboard",
+    "DASHBOARD": "Home",
     "MY_HISTORY": "My history",
-    "PROFESSIONAL": "Professional",
+    "PROFESSIONAL": "Career",
     "PROJECTS": "Projects",
     "ABOUT_ME": "About me",
     "BLOG": "Blog",
-    "TALK_TO_MILU": "Talk to Milu"
+    "TALK_TO_MILU": "Milu — AI Assistant"
   },
   "PROJECTS_PAGE": {
     "TITLE": "My Projects",
     "SUBTITLE": "A collection of ideas turned into reality.",
-    "SECTION_LABEL": "Portfolio",
     "LIST_TITLE": "All projects",
     "EMPTY": "No projects available at the moment.",
     "FAVORITE": "Favorite project",
@@ -55,7 +58,45 @@
     }
   },
   "DASHBOARD": {
-    "INTRODUCTION": "\"I believe in the power of technology to bring people together\"",
+    "INTRODUCTION": "\"I believe in the power of technology to bring people together.\"",
+    "EYEBROW": "Technology · Business · Innovation",
+    "HERO_ONE": "I'm Alexandre Langa, a software developer passionate about innovation, business administration, and entrepreneurship.",
+    "HERO_TWO": "I believe that technology, combined with strategy and an understanding of people, can turn ideas into solutions to real-world problems.",
+    "HERO_THREE": "This space brings together my journey, projects, professional experience, and reflections on technology, business, and personal growth.",
+    "PROFILE_TITLE": "Software Developer | Technology and Business",
+    "LOCATION": "Chapecó, Santa Catarina — Brazil",
+    "PHOTO_ALT": "Alexandre Langa at an innovation event",
+    "CONTACT": "Professional contact",
+    "EMAIL": "Email",
+    "RESUME": "Resume",
+    "VIEW_PROJECTS": "Explore my projects",
+    "AREAS_TITLE": "Areas of focus",
+    "AREA_SOFTWARE": "Software Development",
+    "AREA_SOFTWARE_TEXT": "Application development focused on quality, architecture, security, maintainability, and software engineering best practices.",
+    "AREA_BUSINESS": "Technology and Business",
+    "AREA_BUSINESS_TEXT": "Bringing together technology solutions, organizational processes, strategy, and management.",
+    "AREA_INNOVATION": "Innovation and Entrepreneurship",
+    "AREA_INNOVATION_TEXT": "Exploring opportunities, validating ideas, and developing solutions to real-world problems.",
+    "PROJECTS_TITLE": "Featured projects",
+    "ALL_PROJECTS": "View all projects",
+    "PROBLEM": "Problem:",
+    "PROJECT_PROBLEMS": {
+      "1": "Organizing local books and tracking reading across different formats.",
+      "2": "Bringing address and weather lookups together in a documented API.",
+      "3": "Organizing reusable engineering practices to support software development."
+    },
+    "JOURNEY_TITLE": "Experience and journey",
+    "FULL_CAREER": "View full career",
+    "SKILLS_TITLE": "Technical skills",
+    "SKILLS_BACKEND": "Backend",
+    "SKILLS_FRONTEND": "Frontend",
+    "SKILLS_DATABASE": "Databases",
+    "SKILLS_TOOLS": "Tools and infrastructure",
+    "BLOG_TITLE": "Blog and publications",
+    "ALL_POSTS": "View all posts",
+    "POSTS_LOADING": "Loading posts...",
+    "POSTS_UNAVAILABLE": "There are no posts available, or they could not be loaded at this time.",
+    "WEATHER_TITLE": "Weather in Chapecó",
     "TEXT_ONE": "Since I started in the field of computing, I have always been a restless young person, constantly reflecting on life.",
     "TEXT_TWO": "Often, talking to myself... without being sure what life thinks of me, or what my purpose is.",
     "TEXT_THREE": "This application is not just a project to showcase technical skills. It's also a space where I record thoughts, values, worldview, and dreams.",
@@ -69,6 +110,7 @@
     "LINKEDIN": "Visit my LinkedIn",
     "INSTAGRAM": "Visit my Instagram",
     "GITHUB": "Visit my GitHub",
+    "ASPIRATIONS": "Aspiring Software Engineer and Business Administrator",
     "ACTUAL_AGE": "Current age:",
     "YEARS": "years",
     "TECHNOLOGIES": "Technologies:",
@@ -187,6 +229,7 @@
     ]
   },
   "MY_HISTORY": {
+    "REFLECTIONS": "A space for reflection",
     "TITLE": "Reliving what has already been lived",
     "SECTIONS": {
       "CHILDHOOD": {

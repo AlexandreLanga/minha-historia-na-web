@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-my-history',
@@ -10,5 +10,11 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   styleUrl: './my-history.css',
 })
 export class MyHistory {
-  constructor(private translate: TranslateService) {}
+  get actualAge(): number {
+    const today = new Date();
+    const birthday = new Date(2004, 9, 16);
+    const beforeBirthday = today.getMonth() < birthday.getMonth() ||
+      (today.getMonth() === birthday.getMonth() && today.getDate() < birthday.getDate());
+    return today.getFullYear() - birthday.getFullYear() - (beforeBirthday ? 1 : 0);
+  }
 }
