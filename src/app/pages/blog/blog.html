@@ -101,14 +101,14 @@
   </div>
 
   <div class="posts-list" *ngIf="paginatedPosts().length; else noPosts">
-    <div class="post-item" *ngFor="let post of paginatedPosts()" (click)="selectPost(post)">
+    <a class="post-item" *ngFor="let post of paginatedPosts()" [routerLink]="['/blog', post.slug]">
       <h2>{{ post.title | translate }}</h2>
       <p class="date">{{ post.date | date:(isEnglish ? 'MM/dd/yyyy' : 'dd/MM/yyyy') }}</p>
       <p class="summary">{{ post.summary | translate }}</p>
       <div class="post-tags" *ngIf="post.tags.length">
         <span *ngFor="let tag of post.tags">#{{ getTagLabel(tag) }}</span>
       </div>
-    </div>
+    </a>
   </div>
 
   <ng-template #noPosts>
