@@ -1,6 +1,5 @@
 <div class="projects-page">
   <header class="page-header">
-    <p class="eyebrow">{{ 'PROJECTS_PAGE.SECTION_LABEL' | translate }}</p>
     <h1>{{ 'PROJECTS_PAGE.TITLE' | translate }}</h1>
     <p class="subtitle">{{ 'PROJECTS_PAGE.SUBTITLE' | translate }}</p>
   </header>
@@ -63,7 +62,7 @@
     </div>
   </section>
 
-  <dialog #projectDialog class="project-dialog" (click)="closeOnBackdrop($event, projectDialog)" (close)="selectedProject = null">
+  <dialog #projectDialog class="project-dialog" aria-labelledby="project-detail-title" (click)="closeOnBackdrop($event, projectDialog)" (close)="selectedProject = null">
     <ng-container *ngIf="selectedProject as project">
       <button class="dialog-close" type="button" (click)="projectDialog.close()" [attr.aria-label]="'PROJECTS_PAGE.CLOSE' | translate">
         <i class="fas fa-xmark" aria-hidden="true"></i>

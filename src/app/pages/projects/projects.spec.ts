@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { MOCK_PROJECTS, Projects } from './projects';
 
 describe('Projects', () => {
@@ -7,7 +10,11 @@ describe('Projects', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Projects]
+      imports: [Projects, TranslateModule.forRoot()],
+      providers: [
+        provideZonelessChangeDetection(),
+        { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: convertToParamMap({}) } } },
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Projects);
@@ -20,14 +27,28 @@ describe('Projects', () => {
   });
 
   it('should display continuous development status', () => {
-    component.projects[0].status = 'continuous';
-    fixture.detectChanges();
-
     const status = fixture.nativeElement.querySelector('.status-continuous');
     expect(status).toBeTruthy();
     expect(status.querySelector('.fa-arrows-rotate')).toBeTruthy();
   });
 
+});
+
+describe('Project details link', () => {
+  it('opens the project specified in the query string', async () => {
+    await TestBed.configureTestingModule({
+      imports: [Projects, TranslateModule.forRoot()],
+      providers: [
+        provideZonelessChangeDetection(),
+        { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: convertToParamMap({ project: '2' }) } } },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(Projects);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.selectedProject?.name).toBe('api-utilidades');
+    expect(fixture.nativeElement.querySelector('dialog').open).toBeTrue();
+    fixture.nativeElement.querySelector('dialog').close();
+  });
 });
 
 describe('Project data', () => {

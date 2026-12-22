@@ -1,5 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Component, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 export type ProjectStatus = 'completed' | 'inProgress' | 'continuous' | 'future';
@@ -83,9 +84,20 @@ export const MOCK_PROJECTS: Project[] = [
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })
-export class Projects {
+export class Projects implements AfterViewInit {
+  @ViewChild('projectDialog') projectDialog?: ElementRef<HTMLDialogElement>;
   readonly projects = MOCK_PROJECTS;
   selectedProject: Project | null = null;
+
+  constructor(route: ActivatedRoute, @Inject(PLATFORM_ID) private platformId: object) {
+    this.selectedProject = this.projects.find(item => String(item.id) === route.snapshot.queryParamMap.get('project')) ?? null;
+  }
+
+  ngAfterViewInit(): void {
+    if (this.selectedProject && this.projectDialog && isPlatformBrowser(this.platformId)) {
+      this.projectDialog.nativeElement.showModal();
+    }
+  }
 
   openDetails(project: Project, dialog: HTMLDialogElement): void {
     this.selectedProject = project;
