@@ -54,6 +54,188 @@
 </section>
 
 <div class="content-wrapper">
+  <h1>{{ "RIOT_PROFILE.TITLE" | translate }}</h1>
+</div>
+
+<section class="riot-section" aria-labelledby="riot-profile-heading">
+  <div class="riot-heading">
+    <h2 id="riot-profile-heading">{{ "RIOT_PROFILE.MY_PROFILE" | translate }}</h2>
+    <button class="riot-button" type="button" (click)="openRiotDialog()">{{ "RIOT_PROFILE.VIEW_YOURS" | translate }}</button>
+  </div>
+  <p class="riot-disclaimer">{{ "RIOT_PROFILE.DISCLAIMER" | translate }} {{ "RIOT_PROFILE.MASTERY_NOTE" | translate }}</p>
+  <button *ngIf="main.profileState === 'error' || main.matchesState === 'error'"
+          class="riot-button riot-retry" type="button" (click)="loadDefaultProfile()">
+    {{ "RIOT_PROFILE.RETRY" | translate }}
+  </button>
+  <ng-container *ngTemplateOutlet="riotResults; context: main"></ng-container>
+</section>
+
+<ng-template #riotResults let-profile="profile" let-matches="matches"
+             let-profileState="profileState" let-matchesState="matchesState"
+             let-profileError="profileError" let-matchesError="matchesError"
+             let-showAllMasteries="showAllMasteries">
+  <div class="riot-grid">
+    <article class="riot-card" aria-live="polite">
+      <h3>{{ "RIOT_PROFILE.ACCOUNT" | translate }}</h3>
+      <p class="riot-state" *ngIf="profileState === 'idle'">{{ "RIOT_PROFILE.IDLE" | translate }}</p>
+      <p class="riot-state" *ngIf="profileState === 'loading'">{{ "RIOT_PROFILE.LOADING" | translate }}</p>
+      <p class="riot-error" *ngIf="profileState === 'error'">{{ profileError }}</p>
+      <ng-container *ngIf="profileState === 'success' && profile">
+        <div class="riot-profile">
+          <img *ngIf="profile.iconeUrl" [src]="profile.iconeUrl"
+               [alt]="'Ícone do perfil de ' + profile.gameName"
+               (error)="hideBrokenImage($event)" />
+          <div>
+            <strong>{{ profile.gameName }}#{{ profile.tagLine }}</strong>
+            <span>{{ profile.servidor }} · {{ "RIOT_PROFILE.LEVEL" | translate }} {{ profile.nivel }}</span>
+          </div>
+        </div>
+        <div class="riot-ranks" *ngIf="profile.elos.length">
+          <div class="riot-rank" *ngFor="let elo of profile.elos">
+            <div class="riot-rank-info">
+              <span class="riot-label">{{ riotLabel('QUEUES', elo.queueType) }}</span>
+              <strong>{{ riotLabel('TIERS', elo.tier) }} {{ elo.rank || '' }}</strong>
+            </div>
+            <div class="riot-rank-record">
+              <strong>{{ elo.leaguePoints }} {{ "RIOT_PROFILE.LP" | translate }}</strong>
+              <span>{{ elo.wins }} {{ "RIOT_PROFILE.WINS_SHORT" | translate }} / {{ elo.losses }} {{ "RIOT_PROFILE.LOSSES_SHORT" | translate }}</span>
+            </div>
+          </div>
+        </div>
+        <p class="riot-empty" *ngIf="!profile.elos.length">{{ "RIOT_PROFILE.NO_RANKS" | translate }}</p>
+        <h4 class="riot-subheading">{{ "RIOT_PROFILE.MASTERIES" | translate }}</h4>
+        <div class="riot-masteries" *ngIf="profile.maestrias.length">
+          <div class="riot-mastery" *ngFor="let mastery of profile | displayedMasteries:showAllMasteries">
+            <img [src]="mastery.imagemCampeao" [alt]="mastery.campeao" (error)="hideBrokenImage($event)" />
+            <div>
+              <strong>{{ mastery.campeao }}</strong>
+              <span>{{ "RIOT_PROFILE.LEVEL" | translate }} {{ mastery.championLevel }} · {{ mastery.championPoints | number }} {{ "RIOT_PROFILE.POINTS" | translate }}</span>
+            </div>
+          </div>
+        </div>
+        <p class="riot-empty" *ngIf="!profile.maestrias.length">{{ "RIOT_PROFILE.NO_MASTERIES" | translate }}</p>
+      </ng-container>
+    </article>
+
+    <article class="riot-card" aria-live="polite">
+      <h3>{{ "RIOT_PROFILE.MATCHES" | translate }}</h3>
+      <p class="riot-state" *ngIf="matchesState === 'idle'">{{ "RIOT_PROFILE.IDLE" | translate }}</p>
+      <p class="riot-state" *ngIf="matchesState === 'loading'">{{ "RIOT_PROFILE.LOADING" | translate }}</p>
+      <p class="riot-error" *ngIf="matchesState === 'error'">{{ matchesError }}</p>
+      <p class="riot-empty" *ngIf="matchesState === 'empty'">{{ "RIOT_PROFILE.NO_MATCHES" | translate }}</p>
+      <ng-container *ngIf="matchesState === 'success' && matches">
+        <p class="riot-sample">{{ "RIOT_PROFILE.SAMPLE" | translate }}</p>
+        <div class="riot-match" *ngFor="let match of matches.partidas" [class.riot-win]="match.vitoria" [class.riot-loss]="!match.vitoria">
+          <img [src]="match.imagemCampeao" [alt]="match.campeao" (error)="hideBrokenImage($event)" />
+          <div class="riot-match-info">
+            <strong>{{ match.campeao }}</strong>
+            <span>{{ riotLabel('MODES', match.modo) }} · {{ formatDuration(match.duracaoSegundos) }}</span>
+            <span>{{ formatUnixTimestamp(match.inicio) }}</span>
+          </div>
+          <div class="riot-match-result">
+            <strong>{{ match.vitoria ? ("RIOT_PROFILE.WIN" | translate) : ("RIOT_PROFILE.LOSS" | translate) }}</strong>
+            <span>{{ match.abates }}/{{ match.mortes }}/{{ match.assistencias }} KDA</span>
+          </div>
+        </div>
+        <div class="riot-stats" *ngIf="matches.estatisticas.length">
+          <h4 class="riot-subheading">{{ "RIOT_PROFILE.SAMPLE_STATS" | translate }}</h4>
+          <p *ngFor="let stat of matches.estatisticas">
+            <strong>{{ stat.campeao }}</strong>
+            {{ stat.partidas }} {{ "RIOT_PROFILE.MATCHES_COUNT" | translate }} · {{ stat.taxaVitoriaPercentual | number:'1.0-2' }}%
+            · {{ "RIOT_PROFILE.AVERAGE" | translate }} {{ stat.mediaAbates | number:'1.0-2' }}/{{ stat.mediaMortes | number:'1.0-2' }}/{{ stat.mediaAssistencias | number:'1.0-2' }}
+          </p>
+        </div>
+      </ng-container>
+    </article>
+  </div>
+</ng-template>
+
+<dialog #riotDialog class="riot-dialog" aria-labelledby="riot-dialog-title" (close)="onRiotDialogClosed()">
+  <div class="riot-dialog-heading">
+    <h2 id="riot-dialog-title">{{ "RIOT_PROFILE.SUBTITLE" | translate }}</h2>
+    <button type="button" class="riot-close" [attr.aria-label]="'RIOT_PROFILE.CLOSE' | translate" (click)="closeRiotDialog()">×</button>
+  </div>
+  <form class="riot-form" (ngSubmit)="loadRiotProfile()" novalidate>
+    <div class="riot-field">
+      <label for="riot-game-name">{{ "RIOT_PROFILE.GAME_NAME" | translate }}</label>
+      <input id="riot-game-name" name="gameName" [(ngModel)]="gameName"
+             maxlength="101" autocomplete="off" [attr.aria-invalid]="gameNameError ? true : null"
+             [attr.aria-describedby]="gameNameError ? 'riot-game-name-error' : null" />
+      <small id="riot-game-name-error" class="field-error" *ngIf="gameNameError">{{ gameNameError }}</small>
+    </div>
+
+    <div class="riot-field">
+      <label for="riot-tag-line">{{ "RIOT_PROFILE.TAG_LINE" | translate }}</label>
+      <input id="riot-tag-line" name="tagLine" [(ngModel)]="tagLine"
+             [placeholder]="'RIOT_PROFILE.TAG_HINT' | translate"
+             maxlength="101" autocomplete="off" [attr.aria-invalid]="tagLineError ? true : null"
+             [attr.aria-describedby]="tagLineError ? 'riot-tag-line-error' : null" />
+      <small id="riot-tag-line-error" class="field-error" *ngIf="tagLineError">{{ tagLineError }}</small>
+    </div>
+
+    <div class="riot-field">
+      <label for="riot-platform">{{ "RIOT_PROFILE.PLATFORM" | translate }}</label>
+      <select id="riot-platform" name="servidor" [(ngModel)]="servidor">
+        <option *ngFor="let platform of platforms" [value]="platform">{{ platform }}</option>
+      </select>
+    </div>
+
+    <button class="riot-submit" type="submit">
+      {{ "RIOT_PROFILE.SEARCH" | translate }}
+    </button>
+  </form>
+
+  <p class="riot-disclaimer">{{ "RIOT_PROFILE.DISCLAIMER" | translate }}</p>
+  <ng-container *ngTemplateOutlet="riotResults; context: visitor"></ng-container>
+  <div class="riot-grid riot-extra">
+    <article class="riot-card" aria-live="polite">
+      <h3>{{ "RIOT_PROFILE.CHALLENGES" | translate }}</h3>
+      <p class="riot-state" *ngIf="challengesState === 'idle'">{{ "RIOT_PROFILE.IDLE" | translate }}</p>
+      <p class="riot-state" *ngIf="challengesState === 'loading'">{{ "RIOT_PROFILE.LOADING" | translate }}</p>
+      <p class="riot-error" *ngIf="challengesState === 'error'">{{ challengesError }}</p>
+      <ng-container *ngIf="challengesState === 'success' && challenges as data">
+        <p *ngIf="data.totalPoints">
+          {{ "RIOT_PROFILE.TOTAL_POINTS" | translate }}: {{ data.totalPoints.current ?? '—' }} / {{ data.totalPoints.max ?? '—' }}
+          <span *ngIf="data.totalPoints.level">· {{ data.totalPoints.level }}</span>
+        </p>
+        <p *ngIf="data.preferences?.title">{{ "RIOT_PROFILE.TITLE_ID" | translate }}: {{ data.preferences?.title }}</p>
+        <div *ngFor="let category of data.categoryPoints | keyvalue" class="riot-detail">
+          <strong>{{ category.key }}</strong>: {{ category.value.current ?? '—' }} / {{ category.value.max ?? '—' }}
+          <span *ngIf="category.value.level"> · {{ category.value.level }}</span>
+        </div>
+        <p class="riot-empty" *ngIf="!data.challenges.length">{{ "RIOT_PROFILE.NO_CHALLENGES" | translate }}</p>
+        <div *ngFor="let challenge of data.challenges" class="riot-detail">
+          <strong>{{ challenge.nome || (("RIOT_PROFILE.CHALLENGE" | translate) + ' #' + challenge.challengeId) }}</strong>
+          <p *ngIf="challenge.descricao">{{ challenge.descricao }}</p>
+          <span *ngIf="challenge.level">{{ challenge.level }} · </span>
+          <span *ngIf="challenge.value !== null">{{ "RIOT_PROFILE.VALUE" | translate }}: {{ challenge.value }}</span>
+          <span *ngIf="challenge.percentile !== null"> · {{ "RIOT_PROFILE.PERCENTILE" | translate }}: {{ challenge.percentile }}</span>
+          <p *ngIf="challenge.achievedTime">{{ formatUnixTimestamp(challenge.achievedTime) }}</p>
+        </div>
+      </ng-container>
+    </article>
+    <article class="riot-card" aria-live="polite">
+      <h3>{{ "RIOT_PROFILE.CURRENT_GAME" | translate }}</h3>
+      <p class="riot-state" *ngIf="currentGameState === 'idle'">{{ "RIOT_PROFILE.IDLE" | translate }}</p>
+      <p class="riot-state" *ngIf="currentGameState === 'loading'">{{ "RIOT_PROFILE.LOADING" | translate }}</p>
+      <p class="riot-error" *ngIf="currentGameState === 'error'">{{ currentGameError }}</p>
+      <p class="riot-empty" *ngIf="currentGameState === 'empty'">{{ "RIOT_PROFILE.NO_CURRENT_GAME" | translate }}</p>
+      <ng-container *ngIf="currentGameState === 'success' && currentGame?.partida as game">
+        <p>{{ riotLabel('MODES', game.gameMode) }} · {{ formatDuration(game.gameLength) }}</p>
+        <p *ngIf="game.gameStartTime">{{ formatUnixTimestamp(game.gameStartTime) }}</p>
+        <div *ngFor="let participant of game.participants" class="riot-participant">
+          <img [src]="participant.imagemCampeao" [alt]="participant.campeao" (error)="hideBrokenImage($event)" />
+          <div>
+            <strong>{{ participant.riotId || ("RIOT_PROFILE.UNKNOWN_PLAYER" | translate) }}</strong>
+            <span>{{ participant.campeao }}<ng-container *ngIf="participant.teamId !== null"> · {{ "RIOT_PROFILE.TEAM" | translate }} {{ participant.teamId }}</ng-container></span>
+          </div>
+        </div>
+      </ng-container>
+    </article>
+  </div>
+</dialog>
+
+<div class="content-wrapper">
   <h1>{{ "Shows" | translate }}</h1>
 </div>
 

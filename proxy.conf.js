@@ -27,4 +27,11 @@ module.exports = {
     pathRewrite: { '^/api/weather.*$': '/api/v1/clima/cidade?cidade=Chapec%C3%B3' },
     headers: { 'X-API-KEY': process.env.API_UTILIDADES_JWT || '' },
   },
+  '/api/riot': {
+    target: process.env.API_UTILIDADES_URL || 'https://api-utilidades.onrender.com',
+    secure: true,
+    changeOrigin: true,
+    pathRewrite: { '^/api/riot': '/api/v1/riot' },
+    headers: { 'X-API-KEY': process.env.API_UTILIDADES_JWT || '' },
+  },
 };

@@ -1,0 +1,20 @@
+.riot-heading, .riot-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.riot-heading h2, .riot-dialog-heading h2 { margin: 0; }
+.riot-button { padding: .65rem 1rem; border: 1px solid var(--accent-dark); border-radius: 3px; background: var(--accent-dark); color: #fff; font-weight: 700; cursor: pointer; }
+.riot-button:hover { background: var(--accent); }
+.riot-retry { margin: 0 0 1rem; }
+.riot-dialog { width: min(1050px, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 1.5rem; border: 1px solid #a68b58; border-radius: 4px; background: var(--paper); color: var(--ink); }
+.riot-dialog::backdrop { background: rgba(25, 40, 31, .75); }
+.riot-dialog-heading { margin-bottom: 1.25rem; }
+.riot-close { width: 42px; height: 42px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+.riot-extra { margin-top: 1rem; }
+.riot-detail { padding: .7rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.riot-detail p { margin: .3rem 0; color: var(--muted); }
+.riot-participant { display: flex; align-items: center; gap: .75rem; margin: .7rem 0; }
+.riot-participant img { width: 48px; height: 48px; border: 1px solid #b5a77f; border-radius: 3px; object-fit: cover; }
+.riot-participant div { display: grid; gap: .2rem; min-width: 0; overflow-wrap: anywhere; }
+.riot-participant span { color: var(--muted); font-size: .82rem; }
+@media (max-width: 640px) {
+  .riot-heading { align-items: flex-start; flex-direction: column; }
+  .riot-dialog { padding: 1rem; }
+}

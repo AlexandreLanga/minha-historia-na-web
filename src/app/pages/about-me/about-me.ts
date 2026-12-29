@@ -1,7 +1,54 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectorRef, Component, ElementRef, Inject, OnDestroy, OnInit, Pipe, PipeTransform, PLATFORM_ID, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 import { SafeUrlPipe } from '../../safe-url.pipe';
+import {
+  MatchHistory,
+  Mastery,
+  Challenges,
+  CurrentGame,
+  RiotPlatform,
+  RiotProfile,
+  RiotQuery,
+  RiotService,
+} from '../../services/riot';
+
+const RIOT_LABELS: Record<'QUEUES' | 'TIERS' | 'MODES', readonly string[]> = {
+  QUEUES: ['RANKED_SOLO_5x5', 'RANKED_FLEX_SR', 'RANKED_FLEX_TT'],
+  TIERS: ['IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'],
+  MODES: ['CLASSIC', 'ARAM', 'CHERRY', 'URF', 'ARURF', 'ONEFORALL', 'NEXUSBLITZ', 'TUTORIAL'],
+};
+
+type LoadState = 'idle' | 'loading' | 'success' | 'empty' | 'error';
+
+interface RiotResults {
+  showAllMasteries: boolean;
+  profileState: LoadState;
+  matchesState: LoadState;
+  profile: RiotProfile | null;
+  matches: MatchHistory | null;
+  profileError: string;
+  matchesError: string;
+}
+
+function emptyResults(showAllMasteries = false): RiotResults {
+  return {
+    showAllMasteries,
+    profileState: 'idle', matchesState: 'idle', profile: null, matches: null,
+    profileError: '', matchesError: '',
+  };
+}
+
+@Pipe({ name: 'displayedMasteries', standalone: true })
+export class DisplayedMasteriesPipe implements PipeTransform {
+  transform(profile: RiotProfile, showAll: boolean): Mastery[] {
+    return showAll ? profile.maestrias : profile.maestrias.slice(0, 28);
+  }
+}
+
 export interface ShowVideo {
   id: number;
   tittle: string;
@@ -15,13 +62,50 @@ export interface ShowVideo {
 @Component({
   selector: 'app-about-me',
   standalone: true,
-  imports: [CommonModule, TranslateModule, SafeUrlPipe],
+  imports: [CommonModule, FormsModule, TranslateModule, SafeUrlPipe, DisplayedMasteriesPipe],
   templateUrl: './about-me.html',
-  styleUrl: './about-me.css',
+  styleUrls: ['./about-me.css', './riot-dialog.css'],
 })
 
-export class AboutMe {
-  constructor(private translate: TranslateService){}
+export class AboutMe implements OnInit, OnDestroy {
+  constructor(
+    private translate: TranslateService,
+    private riotService: RiotService,
+    private cdr: ChangeDetectorRef,
+    @Inject(PLATFORM_ID) private platformId: object,
+  ) {}
+
+  @ViewChild('riotDialog') private riotDialog?: ElementRef<HTMLDialogElement>;
+  private mainRequests = new Subscription();
+  private visitorRequests = new Subscription();
+  private visitorRequestId = 0;
+  main = emptyResults();
+  visitor = emptyResults(true);
+  challenges: Challenges | null = null;
+  currentGame: CurrentGame | null = null;
+  challengesState: LoadState = 'idle';
+  currentGameState: LoadState = 'idle';
+  challengesError = '';
+  currentGameError = '';
+
+  readonly platforms: RiotPlatform[] = [
+    'BR1', 'LA1', 'LA2', 'NA1', 'EUN1', 'EUW1', 'TR1', 'RU',
+    'JP1', 'KR', 'OC1', 'PH2', 'SG2', 'TH2', 'TW2', 'VN2',
+  ];
+
+  gameName = '';
+  tagLine = '';
+  servidor: RiotPlatform = 'BR1';
+  gameNameError = '';
+  tagLineError = '';
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) this.loadDefaultProfile();
+  }
+
+  ngOnDestroy(): void {
+    this.mainRequests.unsubscribe();
+    this.visitorRequests.unsubscribe();
+  }
 
   description: string = 'ABOUT_ME.DEFAULT_DESCRIPTION';
 
@@ -235,6 +319,157 @@ export class AboutMe {
       description: 'Everyone born since 2000 from now own recognizes this song, in the whole world, independent of what language speaks'
     },
   ];
+
+  openRiotDialog(): void {
+    this.riotDialog?.nativeElement.showModal();
+  }
+
+  closeRiotDialog(): void {
+    this.riotDialog?.nativeElement.close();
+  }
+
+  onRiotDialogClosed(): void {
+    this.visitorRequests.unsubscribe();
+    this.visitorRequestId++;
+    this.visitor = emptyResults(true);
+    this.challenges = null;
+    this.currentGame = null;
+    this.challengesState = 'idle';
+    this.currentGameState = 'idle';
+    this.gameNameError = '';
+    this.tagLineError = '';
+    this.cdr.markForCheck();
+  }
+
+  loadDefaultProfile(): void {
+    this.mainRequests.unsubscribe();
+    this.mainRequests = new Subscription();
+    this.main = emptyResults();
+    this.loadBaseResults({ gameName: 'Azazel', tagLine: 'BRAA', servidor: 'BR1' }, this.main, this.mainRequests);
+  }
+
+  loadRiotProfile(): void {
+    const gameName = this.gameName.trim();
+    const tagLine = this.tagLine.trim();
+    this.gameNameError = gameName ? (gameName.length <= 100 ? '' : 'Use até 100 caracteres.') : 'Informe o nome do jogador.';
+    this.tagLineError = !tagLine || tagLine.includes('#') ? 'Informe a tag sem #.' : (tagLine.length <= 100 ? '' : 'Use até 100 caracteres.');
+    if (this.gameNameError || this.tagLineError || !this.platforms.includes(this.servidor)) return;
+
+    this.visitorRequests.unsubscribe();
+    this.visitorRequests = new Subscription();
+    const requestId = ++this.visitorRequestId;
+    const query: RiotQuery = { gameName, tagLine, servidor: this.servidor };
+    this.visitor = emptyResults(true);
+    this.challenges = null;
+    this.currentGame = null;
+    this.challengesState = 'loading';
+    this.currentGameState = 'loading';
+    this.challengesError = '';
+    this.currentGameError = '';
+    this.loadBaseResults(query, this.visitor, this.visitorRequests);
+
+    this.visitorRequests.add(this.riotService.getDesafios(query).subscribe({
+      next: (challenges) => {
+        if (requestId !== this.visitorRequestId) return;
+        this.challenges = challenges;
+        this.challengesState = 'success';
+        this.cdr.markForCheck();
+      },
+      error: (error: HttpErrorResponse) => {
+        if (requestId !== this.visitorRequestId) return;
+        this.challengesState = 'error';
+        this.challengesError = this.describeError(error);
+        this.cdr.markForCheck();
+      },
+    }));
+
+    this.visitorRequests.add(this.riotService.getPartidaAtual(query).subscribe({
+      next: (game) => {
+        if (requestId !== this.visitorRequestId) return;
+        this.currentGame = game;
+        if (game.disponivel && game.partida) this.currentGameState = 'success';
+        else if (!game.disponivel && game.partida === null) this.currentGameState = 'empty';
+        else {
+          this.currentGameState = 'error';
+          this.currentGameError = this.translate.instant('RIOT_PROFILE.INCONSISTENT_GAME');
+        }
+        this.cdr.markForCheck();
+      },
+      error: (error: HttpErrorResponse) => {
+        if (requestId !== this.visitorRequestId) return;
+        this.currentGameState = 'error';
+        this.currentGameError = this.describeError(error);
+        this.cdr.markForCheck();
+      },
+    }));
+  }
+
+  private loadBaseResults(query: RiotQuery, result: RiotResults, requests: Subscription): void {
+    result.profileState = 'loading';
+    result.matchesState = 'loading';
+    requests.add(this.riotService.getConta(query).subscribe({
+      next: (profile) => {
+        result.profile = profile;
+        result.profileState = profile ? 'success' : 'empty';
+        this.cdr.markForCheck();
+      },
+      error: (error: HttpErrorResponse) => {
+        result.profileState = 'error';
+        result.profileError = this.describeError(error);
+        this.cdr.markForCheck();
+      },
+    }));
+
+    requests.add(this.riotService.getPartidas(query).subscribe({
+      next: (matches) => {
+        result.matches = matches;
+        result.matchesState = matches.partidasAnalisadas === 0 ? 'empty' : 'success';
+        this.cdr.markForCheck();
+      },
+      error: (error: HttpErrorResponse) => {
+        result.matchesState = 'error';
+        result.matchesError = this.describeError(error);
+        this.cdr.markForCheck();
+      },
+    }));
+  }
+
+  private describeError(error: HttpErrorResponse): string {
+    if (error.status === 400) return 'Verifique o nome do jogador, a tag e o servidor.';
+    if (error.status === 401) return 'O acesso à API não está configurado corretamente.';
+    if (error.status === 404) return 'Conta Riot não encontrada no servidor informado.';
+    if (error.status === 429) return 'Limite de consultas excedido. Aguarde antes de tentar novamente.';
+    if (error.status === 503) return 'O serviço Riot/Data Dragon está temporariamente indisponível.';
+    if (error.status === 0) return 'Não foi possível conectar ao serviço. Verifique a rede ou o proxy.';
+    if (error.status >= 500) return 'Erro interno do serviço. Tente novamente em instantes.';
+    return 'Não foi possível concluir esta consulta.';
+  }
+
+  riotLabel(group: keyof typeof RIOT_LABELS, value: string | null): string {
+    if (!value) return this.translate.instant(`RIOT_PROFILE.${group}_UNKNOWN`);
+    if (RIOT_LABELS[group].includes(value)) {
+      return this.translate.instant(`RIOT_PROFILE.${group}.${value}`);
+    }
+    const label = value.replace(/_/g, ' ').toLowerCase();
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  formatUnixTimestamp(timestamp: number | null | undefined): string {
+    if (!timestamp) return 'Data indisponível';
+    return new Date(timestamp).toLocaleString();
+  }
+
+  formatDuration(seconds: number | null): string {
+    if (seconds === null || !Number.isFinite(seconds) || seconds < 0) return 'Duração indisponível';
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+  }
+
+  hideBrokenImage(event: Event): void {
+    const image = event.target as HTMLImageElement;
+    image.style.display = 'none';
+  }
 
   showDescription(desc: string) {
     this.description = desc;
