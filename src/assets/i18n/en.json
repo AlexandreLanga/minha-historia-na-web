@@ -54,6 +54,41 @@
         "DESCRIPTION": "A collection of AI agent profiles that support software development, with stack-specific guides.",
         "DETAILS": "The project brings together specialized profiles for orchestration, software architecture, implementation, testing, code review, security, and documentation. The agents use stack-specific guides for Python, Java with Spring Boot, C# with .NET, and Angular with TypeScript, and promote verifiable changes that respect each project's conventions. The files can be used with GitHub Copilot through a submodule under .github/agents.",
         "IMPACT": "The profiles turn engineering practices into reusable instructions, helping teams make changes more consistently with stack-aware context and verification."
+      },
+      "MILU_API": {
+        "DESCRIPTION": "A FastAPI service for Milu, a virtual assistant that answers questions about the Minha História na Web portfolio using Gemini and locally retrieved context (RAG).",
+        "DETAILS": "Before generating a response, the API selects up to three relevant portfolio sections through local lexical search. It provides chat over HTTP and WebSocket, supports Portuguese and English, and uses Gemini 2.5 Flash Lite. The project also includes request and concurrency limits, OpenAPI documentation, and a health-check endpoint.",
+        "IMPACT": "Milu turns portfolio content into an interactive question-and-answer experience by retrieving only information related to each question instead of sending the entire knowledge base to the model."
+      },
+      "TETO_API": {
+        "DESCRIPTION": "A FastAPI service that analyzes roof photos with AI models and returns a structured report or PDF.",
+        "DETAILS": "The API accepts one or more JPEG, PNG, or WebP images, additional analysis instructions, and a choice between OpenAI and Google Gemini. It organizes visual evidence, overall roof condition, detected issues, and maintenance priorities, and can also produce a PDF. The project clearly states that visual analysis does not replace an in-person technical inspection.",
+        "IMPACT": "The service demonstrates how multimodal models can support an initial visual review of roofs and organize potential issues for human review, while making the limitations of automated analysis explicit."
+      },
+      "TETO_DESKTOP": {
+        "DESCRIPTION": "A Python desktop app that sends roof photos to TetoAPI, displays identified areas, and generates PDF reports.",
+        "DETAILS": "Users connect the app to a TetoAPI instance, select one to three images, and submit an analysis request. The interface displays the result and annotated images and can generate a PDF report; generated files are stored locally and are not tracked in the repository.",
+        "IMPACT": "The app provides a desktop interface for TetoAPI's analysis workflow, bringing image selection, result review, and local report generation together."
+      },
+      "READ_IN": {
+        "DESCRIPTION": "A C# application that helps readers organize books and track their reading activity and time.",
+        "DETAILS": "The repository describes a reading-management tool. Its entry point initializes book and reading repositories and services, then opens a console menu, separating the interface flow from domain operations.",
+        "IMPACT": "The project explores organizing books and reading records in a .NET application structured around services, interfaces, and repositories."
+      },
+      "TELEMETRY_MACHINE": {
+        "DESCRIPTION": "A full-stack application for registering, browsing, filtering, and editing machines, with interactive map-based location views.",
+        "DETAILS": "The Angular frontend consumes an ASP.NET Core REST API. Users can register a machine's name, coordinates, and status, filter by status, and view details or location on a Leaflet map using OpenStreetMap. According to the README, backend data is held in memory and must be entered again after a restart.",
+        "IMPACT": "The project combines a web interface, API, and maps to explore CRUD operations and georeferencing, while also demonstrating coordinate and status validation."
+      },
+      "CRUD_DB": {
+        "DESCRIPTION": "A C# console application for CRUD operations and queries against SQL Server, using customer and air-travel data.",
+        "DETAILS": "The code implements operations for customers, flights, and reservations, including creation, lookup, editing, and deletion. It also connects reservations to sales, accesses SQL Server through ADO.NET, and includes a database script in the repository.",
+        "IMPACT": "The project demonstrates integrating a C# application with a relational database, running parameterized queries, and organizing CRUD workflows for an air-travel domain."
+      },
+      "SISTEMA_DE_VENDAS_UNO": {
+        "DESCRIPTION": "A C# cafeteria sales system created as an Algorithms and Programming II academic assignment at Unochapecó.",
+        "DETAILS": "The repository contains a .NET console application with a login flow, menus, and domain classes for products, users, and sales. It applies programming and data-modeling concepts to a simple sales scenario.",
+        "IMPACT": "The project captures a practical application of programming fundamentals and object-oriented design in an academic sales system."
       }
     }
   },

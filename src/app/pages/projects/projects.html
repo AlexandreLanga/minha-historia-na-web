@@ -15,7 +15,7 @@
 
     <div class="project-grid" *ngIf="projects.length > 0">
       <article class="project-card" *ngFor="let project of projects" [class.favorite-card]="project.favorite">
-        <div class="project-image-wrap">
+        <div class="project-image-wrap" *ngIf="project.image">
           <img class="project-image" [src]="project.image" [alt]="project.imageAlt | translate" />
           <span class="favorite-label" *ngIf="project.favorite">
             <i class="fas fa-star" aria-hidden="true"></i>
@@ -67,7 +67,7 @@
       <button class="dialog-close" type="button" (click)="projectDialog.close()" [attr.aria-label]="'PROJECTS_PAGE.CLOSE' | translate">
         <i class="fas fa-xmark" aria-hidden="true"></i>
       </button>
-      <img class="dialog-image" [src]="project.image" [alt]="project.imageAlt | translate" />
+      <img *ngIf="project.image" class="dialog-image" [src]="project.image" [alt]="project.imageAlt | translate" />
       <div class="dialog-content">
         <p class="eyebrow">{{ 'PROJECTS_PAGE.DETAILS_LABEL' | translate }}</p>
         <h2 id="project-detail-title">{{ project.name }}</h2>

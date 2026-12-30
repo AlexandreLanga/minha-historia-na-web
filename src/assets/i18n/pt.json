@@ -54,6 +54,41 @@
         "DESCRIPTION": "Repositório de perfis de agentes de IA para apoiar o desenvolvimento de software, com guias específicos para diferentes stacks.",
         "DETAILS": "O projeto reúne perfis especializados de orquestração, arquitetura de software, implementação, testes, revisão de código, segurança e documentação. Os agentes consultam guias específicos para Python, Java com Spring Boot, C# com .NET e Angular com TypeScript, e orientam mudanças verificáveis que respeitam as convenções de cada projeto. Os arquivos podem ser usados no GitHub Copilot por meio de um submódulo em .github/agents.",
         "IMPACT": "Os perfis organizam práticas de engenharia em instruções reutilizáveis, ajudando equipes a conduzir mudanças com mais consistência, contexto de stack e validação."
+      },
+      "MILU_API": {
+        "DESCRIPTION": "API em FastAPI para a assistente virtual Milu responder perguntas sobre o portfólio Minha História na Web usando Gemini e recuperação local de contexto (RAG).",
+        "DETAILS": "Antes de gerar uma resposta, a API seleciona até três seções relevantes do conteúdo do portfólio por meio de busca lexical local. O serviço oferece chat por HTTP e WebSocket, suporta português e inglês e usa Gemini 2.5 Flash Lite. O projeto também inclui limites de requisições e concorrência, documentação OpenAPI e um endpoint de health check.",
+        "IMPACT": "A Milu transforma o conteúdo do portfólio em uma experiência interativa de perguntas e respostas, recuperando somente informações relacionadas à pergunta e evitando enviar toda a base de conhecimento ao modelo."
+      },
+      "TETO_API": {
+        "DESCRIPTION": "API em FastAPI que analisa fotos de telhados com modelos de IA e retorna um relatório estruturado ou um arquivo PDF.",
+        "DETAILS": "A API aceita uma ou mais imagens JPEG, PNG ou WebP, instruções adicionais e a escolha entre OpenAI e Google Gemini. A análise organiza evidências visuais, condição geral, problemas identificados e prioridades de manutenção; também pode produzir um PDF. O próprio projeto ressalta que a análise visual não substitui uma inspeção técnica presencial.",
+        "IMPACT": "O serviço demonstra como modelos multimodais podem apoiar uma primeira avaliação visual de telhados e organizar possíveis problemas para revisão, mantendo explícitas as limitações da análise automatizada."
+      },
+      "TETO_DESKTOP": {
+        "DESCRIPTION": "Aplicativo desktop em Python para enviar fotos de telhados à TetoAPI, revisar as áreas identificadas e gerar relatórios em PDF.",
+        "DETAILS": "O usuário conecta o aplicativo a uma instância da TetoAPI, seleciona de uma a três imagens e envia uma solicitação de análise. A interface exibe o resultado e as imagens anotadas, permitindo gerar um relatório PDF; os arquivos gerados ficam localmente e não são versionados no repositório.",
+        "IMPACT": "O aplicativo oferece uma interface desktop para o fluxo de análise da TetoAPI, reunindo seleção de imagens, revisão dos resultados e geração local de relatórios."
+      },
+      "READ_IN": {
+        "DESCRIPTION": "Aplicativo em C# para leitores organizarem livros e acompanharem suas atividades e seu tempo de leitura.",
+        "DETAILS": "O repositório descreve uma ferramenta de gestão de leitura. O ponto de entrada inicializa os repositórios e serviços de livros e leituras e abre um menu de console, separando o fluxo da interface das operações de domínio.",
+        "IMPACT": "O projeto explora a organização de livros e registros de leitura em uma aplicação .NET, estruturada com serviços, interfaces e repositórios."
+      },
+      "TELEMETRY_MACHINE": {
+        "DESCRIPTION": "Aplicação full stack para cadastrar, consultar, filtrar e editar máquinas, com visualização de localização em um mapa interativo.",
+        "DETAILS": "O frontend em Angular consome uma API REST em ASP.NET Core. A aplicação permite registrar nome, coordenadas e status da máquina, filtrar por status e visualizar detalhes ou localização em um mapa Leaflet com OpenStreetMap. Segundo o README, os dados ficam em memória no backend e precisam ser inseridos novamente ao reiniciar.",
+        "IMPACT": "O projeto combina interface web, API e mapas para explorar operações CRUD e georreferenciamento, além de apresentar validações de coordenadas e status."
+      },
+      "CRUD_DB": {
+        "DESCRIPTION": "Aplicativo de console em C# para operações CRUD e consultas em um banco SQL Server, aplicado a dados de clientes e viagens aéreas.",
+        "DETAILS": "O código implementa operações para clientes, voos e reservas, incluindo cadastro, consulta, edição e exclusão. Também contempla o vínculo entre reservas e vendas, acesso ao SQL Server por ADO.NET e um script de banco incluído no repositório.",
+        "IMPACT": "O projeto demonstra integração de uma aplicação C# com banco relacional, execução de consultas parametrizadas e organização de fluxos CRUD para um domínio de viagens."
+      },
+      "SISTEMA_DE_VENDAS_UNO": {
+        "DESCRIPTION": "Sistema de vendas de cantina em C#, desenvolvido como atividade acadêmica de Algoritmos e Programação II na Unochapecó.",
+        "DETAILS": "O repositório contém uma aplicação .NET de console com fluxo de login, menus e classes de domínio para produtos, usuários e vendas. O projeto aplica conceitos de programação e modelagem de dados a um cenário simples de vendas.",
+        "IMPACT": "O projeto registra a aplicação prática de fundamentos de programação e orientação a objetos em um sistema acadêmico de vendas."
       }
     }
   },

@@ -62,4 +62,23 @@ describe('Project data', () => {
     expect(project?.repoLink).toBe('https://github.com/AlexandreLanga/langa-ai-agents');
     expect(project?.status).toBe('continuous');
   });
+
+  it('should include public repositories not already listed, without requiring images', () => {
+    const newProjects = [
+      'MiluAPI',
+      'TetoAPI',
+      'TetoDesktop',
+      'ReadIn',
+      'TelemetryMachine',
+      'CRUD_DB',
+      'SistemaDeVendasUno',
+    ];
+
+    newProjects.forEach(name => {
+      const project = MOCK_PROJECTS.find(item => item.name === name);
+      expect(project).toBeTruthy();
+      expect(project?.repoLink).toContain(`github.com/AlexandreLanga/${name}`);
+      expect(project?.image).toBe('');
+    });
+  });
 });
