@@ -44,6 +44,17 @@ test('encaminha apenas parâmetros válidos e impede redirecionamentos', async (
   assert.equal(timeoutMock.mock.calls[0].arguments[0], 60_000);
 });
 
+test('aceita o parâmetro de rota da Vercel sem encaminhá-lo à API', async () => {
+  const fetchMock = mock.method(globalThis, 'fetch', async () => Response.json({}));
+  for (const endpoint of ['conta', 'partidas', 'desafios', 'partida-atual']) {
+    const response = await GET(request(`gameName=Jogador&tagLine=TAG&servidor=BR1&endpoint=${endpoint}`, endpoint));
+    assert.equal(response.status, 200);
+    const [url] = fetchMock.mock.calls.at(-1).arguments;
+    assert.equal(url.pathname, `/api/v1/riot/${endpoint}`);
+    assert.equal(url.searchParams.has('endpoint'), false);
+  }
+});
+
 test('rejeita parâmetros inválidos antes de chamar a API', async () => {
   const fetchMock = mock.method(globalThis, 'fetch', async () => Response.json({}));
   const invalid = [
@@ -53,6 +64,8 @@ test('rejeita parâmetros inválidos antes de chamar a API', async () => {
     'gameName=Jogador&tagLine=TAG&servidor=br1',
     'gameName=Jogador&tagLine=TAG&extra=1',
     'gameName=Jogador&gameName=Outro&tagLine=TAG',
+    'gameName=Jogador&tagLine=TAG&endpoint=partidas',
+    'gameName=Jogador&tagLine=TAG&endpoint=conta&endpoint=conta',
   ];
   for (const query of invalid) {
     assert.equal((await GET(request(query))).status, 400, query);

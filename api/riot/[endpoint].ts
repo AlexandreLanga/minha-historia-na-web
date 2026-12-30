@@ -3,7 +3,7 @@ const ALLOWED_PLATFORMS = new Set([
   'BR1', 'LA1', 'LA2', 'NA1', 'EUN1', 'EUW1', 'TR1', 'RU',
   'JP1', 'KR', 'OC1', 'PH2', 'SG2', 'TH2', 'TW2', 'VN2',
 ]);
-const ALLOWED_PARAMETERS = new Set(['gameName', 'tagLine', 'servidor']);
+const ALLOWED_PARAMETERS = new Set(['gameName', 'tagLine', 'servidor', 'endpoint']);
 const UPSTREAM_TIMEOUT_MS = 60_000;
 
 export async function GET(request: Request): Promise<Response> {
@@ -27,6 +27,7 @@ export async function GET(request: Request): Promise<Response> {
   const servidor = params.get('servidor');
   if (
     Array.from(params.keys()).some((key) => !ALLOWED_PARAMETERS.has(key) || params.getAll(key).length !== 1) ||
+    (params.has('endpoint') && params.get('endpoint') !== endpoint) ||
     !gameName || gameName.length > 100 ||
     !tagLine || tagLine.length > 100 || tagLine.includes('#') ||
     (servidor !== null && !ALLOWED_PLATFORMS.has(servidor))
